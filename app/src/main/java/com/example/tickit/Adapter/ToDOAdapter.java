@@ -41,6 +41,7 @@ public class ToDOAdapter extends RecyclerView.Adapter<ToDOAdapter.MyViewHolder> 
     public void onBindViewHolder(@NonNull MyViewHolder holder, int position){
         final ToDoModel item = mList.get(position);
         holder.checkBox.setText(item.getTask());
+        holder.checkBox.setOnCheckedChangeListener(null);
         holder.checkBox.setChecked(toBoolean(item.getStatus()));
         holder.checkBox.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
             @Override
